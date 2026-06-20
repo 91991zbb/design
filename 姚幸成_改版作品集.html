@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>姚幸成 - 个人设计作品集</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+:root {
+  /* 柔和淡蓝灰色调 */
+  --bg-main: #f5f7fa;
+  --bg-grad1: #e5edf8;
+  --bg-grad2: #f1f5fc 86%, #eae4ff 100%;
+  --fg-main: #282d35;
+  --fg-sub: #657084;
+  --primary: #6e95c3;
+  --primary-soft: #b8d1fa;
+  --accent: #a68be2;
+  --navbar-glass: rgba(255,255,255,.88);
+  --card-bg: #ffffffdd;
+  --border: #e6e9ee;
+  --shadow: 0 8px 32px #b7b6ef18;
+  --tag-bg: #e6ecfa;
+  --tag-active: #b1bbf9;
+  --transition: .47s cubic-bezier(.65,-0.23,.33,1.02);
+}
+body {
+  min-height: 100vh;
+  margin: 0; padding:0;
+  font-family: 'Noto Sans SC', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg-grad1) 0%, var(--bg-grad2));
+  color: var(--fg-main);
+  letter-spacing:.1px;
+}
+/* ========== Header ========== */
+header {
+  position: fixed;
+  width: 100vw; left: 0; top: 0; z-index: 999;
+  height: 62px;
+  background: var(--navbar-glass);
+  box-shadow: 0 1.5px 24px #a6a8dc1a;
+  border-bottom: 1.5px solid #e2e6f3bb;
+  backdrop-filter: blur(22px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+}
+#logo {
+  font-size: 1.18em;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: var(--primary);
+  user-select: none;
+}
+#short-desc{
+  font-size:.96em; color:var(--fg-sub);margin-left:17px;opacity:.82;
+}
+nav {
+  display:flex; gap:2vw; align-items:center;
+}
+nav a {
+  position:relative;
+  padding:0 5px 3.5px 5px;
+  font-weight:700;
+  color:var(--fg-main);
+  letter-spacing:1.2px;
+  font-size:1em;
+  transition:color .27s;
+}
+nav a::after {
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2.2px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  border-radius:4px;
+  transition:width .36s;
+}
+nav a.active,
+nav a:hover { color: var(--accent);}
+nav a.active::after,
+nav a:hover::after{width:100%;}
+@media (max-width:700px){
+  header{padding:0 3vw;height:52px;}
+  nav{gap:8px;}
+}
+/* ========== HERO ========== */
+.hero {
+  margin-top:78px;
+  padding: 60px 0 38px 0;
+  display: flex; flex-wrap: wrap;
+  align-items: center;justify-content: center;
+  gap:0 6vw;
+}
+.hero-main {
+  flex:1;min-width:240px;max-width:440px;
+}
+.hero-name {
+  font-size: 2.3em;
+  font-weight: 900;
+  letter-spacing: -.5px;
+  color: var(--primary);
+  margin-bottom:3px;
+}
+.hero-slogan {
+  font-size: 1.15em;
+  color: var(--accent);
+  margin-bottom: 19px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+.hero-desc {
+  color: var(--fg-sub);
+  font-size: 1em;
+  line-height: 2;
+  margin-bottom: 11px;
+  max-width: 370px;
+}
+.hero-avatar {
+  flex: 0 0 144px;
+  align-self: center;
+  display: flex; flex-direction:column; align-items: center; justify-content: center;
+  margin-left:32px;
+  margin-bottom:0;
+  margin-top:0;
+}
+.avatar-svgbox {
+  height:98px;width:98px;margin-bottom:10px;
+  border-radius:100vw;
+  background: linear-gradient(135deg, #f1eeff 20%, #b9bdff 100%);
+  box-shadow: 0 3px 12px #bcc7fa26;
+  display: flex;align-items:center;justify-content: center;
+  overflow:hidden;
+}
+.avatar-svgbox svg{
+  width:68px; height:76px; display:block;
+}
+.hero-avatar .role {
+  color: var(--primary);
+  font-size:1.09em; font-weight:700;opacity:.84; margin-bottom:4px;
+}
+.hero-avatar .school {
+  color: var(--accent); font-size:.97em; opacity:.65;
+}
+@media(max-width:900px){
+  .hero{flex-direction:column;padding:92px 0 28px;}
+  .hero-avatar{margin:0 0 18px 0;}
+}
+/* ========== 作品总览 ========== */
+.works-overview {
+  max-width:1200px; margin:0 auto;padding:0 2vw 15px 2vw;margin-bottom:70px;
+  display:grid; grid-template-columns:repeat(3,1fr);gap:30px;
+}
+@media(max-width:900px){.works-overview{grid-template-columns:1fr 1fr;gap:20px;}}
+@media(max-width:600px){.works-overview{grid-template-columns:1fr;gap:9px;}}
+.ov-card {
+  background: var(--card-bg);
+  border:1.5px solid var(--border);
+  border-radius:18px; box-shadow:var(--shadow);
+  padding:19px 16px 22px 16px;
+  display:flex;flex-direction:column; align-items:stretch; cursor:pointer;
+  transition:transform .32s,box-shadow .3s,border-color .22s,outline-color .25s;
+  outline:1.5px solid transparent;min-height:220px;
+}
+.ov-card .icon {
+  margin-bottom:14px; display:flex;align-items:center;justify-content:center;
+}
+.ov-card .icon svg{width:39px;height:39px;opacity:.95;}
+.ov-card .type{font-size:0.96em;color:var(--fg-sub);margin-bottom:3.5px;}
+.ov-card .title{font-weight:900;font-size:1.16em;letter-spacing:.5px;margin-bottom:6px;}
+.ov-card .brief{color:var(--fg-sub);font-size:.96em;line-height:1.6;margin-bottom:14px;}
+.ov-card .tags{display:flex;gap:8px;}
+.ov-card .tag{
+  background:var(--tag-bg);border-radius:8px;
+  padding:2px 14px;font-size:.91em;font-weight:600; color:var(--primary);margin-top:4px;
+  transition:background .25s,color .18s,transform .22s;
+  box-shadow:0 1.5px 8px #b4cfff10;
+}
+.ov-card .tag:hover{background:var(--tag-active);color:#fff;transform:translateY(-1.5px) scale(1.05);}
+.ov-card:hover,.ov-card:focus{
+  transform:translateY(-6px) scale(1.033);
+  box-shadow:0 7px 34px #a8c7e555;
+  border-color:var(--accent);
+  outline:1.5px solid #b0a6fa84;
+}
+/* ========== 模块内容、图片网格 ========== */
+.project-detail {
+  max-width:1040px; margin:54px auto 0;
+  background:var(--card-bg);border-radius:17px;
+  padding:32px 22px 24px 22px;
+  box-shadow:0 6px 28px #e7e6fa26;
+  border:1.5px solid var(--border);
+  margin-bottom:50px;
+}
+.detail-head{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;
+  border-bottom:1px solid #f1f2fa; padding-bottom:8px;
+}
+.detail-info{max-width:500px;}
+.detail-type{font-size:.92em;color:var(--accent);font-weight:700;letter-spacing:.7px;}
+.detail-title{font-weight:900;font-size:1.37em;letter-spacing:-.9px;margin-bottom:6px;}
+.detail-labels{display:flex;gap:8px 12px;flex-wrap:wrap;margin:2px 0 2px 0;}
+.detail-label{background:var(--tag-bg);color:var(--primary);border-radius:7px;padding:2.5px 10px;border:1px solid #e2e6fb;font-weight:600;font-size:.98em;margin-bottom:6px;transition:.22s;}
+.detail-label:hover{background:var(--tag-active);color:white;}
+.detail-meta{display:flex;gap:8px;}
+.detail-imgs{margin:22px 0 18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+.detail-imgs img{
+  width:100%;border-radius:10px;
+  background:#faeded;object-fit:cover;
+  box-shadow:0 2px 10px #afc6dd1a;
+  transition:.3s cubic-bezier(.72,-0.13,.33,1.08);
+  filter:brightness(.97) contrast(1.04);
+  aspect-ratio:4/3;
+}
+.project-detail.game .detail-imgs img{aspect-ratio:16/9;min-height:85px;}
+.detail-imgs img:hover{box-shadow:0 7px 24px #7bb3ff77;filter:brightness(1.07);}
+@media(max-width:800px){.detail-imgs{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.detail-imgs{grid-template-columns:1fr;}}
+.detail-desc{color:var(--fg-sub);font-size:.97em;line-height:2.06;}
+footer{
+  text-align:center;margin:38px 0 0 0;padding:14px 0 12px 0;
+  color:var(--fg-sub); border-top:1px solid #e9e8ff;
+  font-size:.98em;letter-spacing:1px;
+}
+/* -------- 返回顶部按钮 --------- */
+#backTop {
+  position: fixed;z-index:9999;right:24px;bottom:25px;width:46px;height:46px;
+  border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .38s,transform .21s;border:none;outline:none;user-select:none;color:#fff;
+  font-size:1.6em;box-shadow:0 3px 12px #99bee447;transform:scale(.71);
+}
+#backTop.show{opacity:.97;pointer-events:auto;transform:scale(1.04);}
+#backTop:active {filter:brightness(1.11);transform:scale(0.95);}
+@media(max-width:700px){#backTop{right:9px;bottom:13px;}}
+
+/* ========== 通用入场动画 ========== */
+.fadein {
+  opacity: 0; transform: translateY(33px) scale(1.01);
+  transition:opacity .8s,var(--transition),filter .62s;
+  filter:blur(14px);
+}
+.fadein.inview{
+  opacity:1;transform:none;filter:none;
+}
+  </style>
+</head>
+<body>
+<header>
+  <span id="logo">姚幸成</span>
+  <span id="short-desc">专注数字体验 · 设计与创新</span>
+  <nav>
+    <a href="#about">关于我</a>
+    <a href="#works">作品总览</a>
+    <a href="#coffee">咖啡小馆</a>
+    <a href="#web">光年之外</a>
+    <a href="#game">夜航者</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO: 头部个人区 -->
+  <section class="hero fadein" id="about">
+    <div class="hero-main">
+      <div class="hero-name">姚幸成</div>
+      <div class="hero-slogan">专注体验 × 科技 × 创意</div>
+      <div class="hero-desc">
+        杭州电子科技大学 · 数字媒体艺术。善于UI/交互创新。热爱科技、极简与明亮配色，并喜欢用设计讲述故事，让用户享受每一份操作与画面带来的美好。
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-svgbox"><!-- 扁平插画头像SVG -->
+        <svg viewBox="0 0 68 76" fill="none">
+          <ellipse cx="34" cy="38" rx="30" ry="33" fill="#eae7fa" />
+          <ellipse cx="34" cy="31" rx="17" ry="18" fill="#d9d0eb" />
+          <ellipse cx="34" cy="34" rx="10" ry="11" fill="#f5ecd9" />
+          <ellipse cx="34" cy="50" rx="18" ry="9.5" fill="#d4d7ee" />
+          <ellipse cx="41" cy="32" rx="3.2" ry="3.2" fill="#383833"/>
+          <ellipse cx="27" cy="32.5" rx="3" ry="3" fill="#383833"/>
+          <ellipse cx="34" cy="39" rx="7" ry="5.8" fill="#ffeec3" />
+          <!-- 嘴巴 smile线 -->
+          <path d="M29 41 Q34 46 39 41" stroke="#d3a97b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="role">数字媒体 / UI & 前端</div>
+      <div class="school">@杭电</div>
+    </div>
+  </section>
+
+  <!-- 作品总览入口 -->
+  <section style="padding-top:15px;">
+    <div class="works-overview fadein" id="works">
+      <!-- 1-咖啡小馆 -->
+      <div class="ov-card" tabindex="0" onclick="scrollJump('coffee')" onkeydown="if(event.key==='Enter'){scrollJump('coffee')}">
+        <div class="icon">
+          <svg viewBox="0 0 36 36"><ellipse cx="18" cy="30" rx="13" ry="4" fill="#e9e7fa"/><rect x="7" y="10" width="22" height="15" rx="5" fill="#b4d0f7"/><ellipse cx="18" cy="22" rx="10" ry="3" fill="#ded8eb"/><ellipse cx="18" cy="16" rx="6" ry="5.5" fill="#fff7ea"/><ellipse cx="12" cy="13" rx="1.9" ry="1.6" fill="#dcc8b1"/><ellipse cx="24" cy="14" rx="1.4" ry="1.2" fill="#dcc8b1"/></svg>
+        </div>
+        <div class="type">MOBILE UI</div>
+        <div class="title">咖啡小馆</div>
+        <div class="brief">清新明快蓝灰配色与插画感，校园点单App界面新风格。</div>
+        <div class="tags"><span class="tag">移动端</span><span class="tag">插画</span><span class="tag">校园主题</span></div>
+      </div>
+      <!-- 2-光年之外 -->
+      <div class="ov-card" tabindex="0" onclick="scrollJump('web')" onkeydown="if(event.key==='Enter'){scrollJump('web')}">
+        <div class="icon">
+          <svg viewBox="0 0 38 38"><rect x="9" y="10" width="20" height="11" rx="3" fill="#b6d3ef"/><rect x="12" y="17" width="14" height="7" rx="2" fill="#e4eafb"/><ellipse cx="19" cy="31" rx="10" ry="2" fill="#e4e7fa"/></svg>
+        </div>
+        <div class="type">WEB DESIGN</div>
+        <div class="title">光年之外</div>
+        <div class="brief">极光渐变、简洁空间感，适配全端的科技主题官网。</div>
+        <div class="tags"><span class="tag">网页</span><span class="tag">极光</span><span class="tag">响应式</span></div>
+      </div>
+      <!-- 3-夜航者游戏 UI -->
+      <div class="ov-card" tabindex="0" onclick="scrollJump('game')" onkeydown="if(event.key==='Enter'){scrollJump('game')}">
+        <div class="icon">
+          <svg viewBox="0 0 36 36"><rect x="10" y="23" width="16" height="6" rx="3" fill="#bccaf9"/><ellipse cx="18" cy="29.5" rx="12" ry="1.8" fill="#eae4ff"/><ellipse cx="18" cy="14" rx="6" ry="5" fill="#e5daf9"/><rect x="13" y="13" width="10" height="4" rx="2" fill="#ac98ee" opacity=".5"/><ellipse cx="15.5" cy="15" rx="1.3" ry="1.5" fill="#a9beeb"/><ellipse cx="20.5" cy="15" rx="1.2" ry="1.55" fill="#a9beeb"/></svg>
+        </div>
+        <div class="type">GAME UI</div>
+        <div class="title">夜航者</div>
+        <div class="brief">16:9界面比例，自定义卡牌、电竞HUD，风格未来又简约。</div>
+        <div class="tags"><span class="tag">游戏UI</span><span class="tag">HUD</span><span class="tag">自定义动效</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品详情 1 -->
+  <section class="project-detail fadein" id="coffee">
+    <div class="detail-head">
+      <div class="detail-info">
+        <div class="detail-type">MOBILE UI</div>
+        <div class="detail-title">咖啡小馆 点单App设计</div>
+        <div class="detail-labels">
+          <span class="detail-label">清新蓝灰</span>
+          <span class="detail-label">校园插画</span>
+          <span class="detail-label">交互动效</span>
+        </div>
+      </div>
+      <div class="detail-meta">
+        <span class="detail-label">2024</span>
+        <span class="detail-label">移动端</span>
+      </div>
+    </div>
+    <div class="detail-imgs">
+      <img src="images/coffee1.jpg" alt="咖啡小馆界面1">
+      <img src="images/coffee2.jpg" alt="咖啡小馆界面2">
+      <img src="images/coffee3.jpg" alt="咖啡小馆界面3">
+      <img src="images/coffee4.jpg" alt="咖啡小馆界面4">
+      <img src="images/coffee5.jpg" alt="咖啡小馆界面5">
+      <img src="images/coffee6.jpg" alt="咖啡小馆界面6">
+    </div>
+    <div class="detail-desc">
+      <b>设计理念：</b> 以校园用户为中心，将咖啡、星轨等插画元素融合蓝灰明亮色系。界面易用灵动，细节动画丰富，让点单体验充满青春气息和仪式感。
+    </div>
+  </section>
+  <!-- 作品详情 2 -->
+  <section class="project-detail fadein" id="web">
+    <div class="detail-head">
+      <div class="detail-info">
+        <div class="detail-type">WEB DESIGN</div>
+        <div class="detail-title">光年之外 科技感官网</div>
+        <div class="detail-labels">
+          <span class="detail-label">极光渐变</span>
+          <span class="detail-label">响应式</span>
+          <span class="detail-label">PC+移动</span>
+        </div>
+      </div>
+      <div class="detail-meta">
+        <span class="detail-label">2024</span>
+        <span class="detail-label">网页端</span>
+      </div>
+    </div>
+    <div class="detail-imgs">
+      <img src="images/web1.jpg" alt="光年之外1">
+      <img src="images/web2.jpg" alt="光年之外2">
+      <img src="images/web3.jpg" alt="光年之外3">
+      <img src="images/web4.jpg" alt="光年之外4">
+      <img src="images/web5.jpg" alt="光年之外5">
+      <img src="images/web6.jpg" alt="光年之外6">
+    </div>
+    <div class="detail-desc">
+      <b>设计说明：</b> 主题采用极光渐变与高明度背景，强调空间感的同时，让每块内容都明快且悦目。适配多端，轻盈动效保持体验一致。菜单、按钮和内容分区鲜明，读写与浏览感受舒适。
+    </div>
+  </section>
+  <!-- 作品详情 3 -->
+  <section class="project-detail fadein game" id="game">
+    <div class="detail-head">
+      <div class="detail-info">
+        <div class="detail-type">GAME UI</div>
+        <div class="detail-title">夜航者 电竞UI界面</div>
+        <div class="detail-labels">
+          <span class="detail-label">16:9视觉</span>
+          <span class="detail-label">电竞HUD</span>
+          <span class="detail-label">明亮蓝系</span>
+        </div>
+      </div>
+      <div class="detail-meta">
+        <span class="detail-label">2024</span>
+        <span class="detail-label">游戏UI</span>
+      </div>
+    </div>
+    <div class="detail-imgs">
+      <img src="images/game1.jpg" alt="夜航者1">
+      <img src="images/game2.jpg" alt="夜航者2">
+      <img src="images/game3.jpg" alt="夜航者3">
+      <img src="images/game4.jpg" alt="夜航者4">
+      <img src="images/game5.jpg" alt="夜航者5">
+      <img src="images/game6.jpg" alt="夜航者6">
+    </div>
+    <div class="detail-desc">
+      <b>设计阐述：</b>
+      16:9界面比例适配电竞视觉，巧用HUD电光蓝和圆润按钮，整体动态柔和偏未来。卡牌、选项、头部栏均自绘icon，细致分区突出操作层级，让玩家沉浸在现代电竞氛围。
+    </div>
+  </section>
+</main>
+
+<button id="backTop" title="返回顶部">↑</button>
+<footer>
+  &copy; 2024 姚幸成 — 个人设计作品集
+</footer>
+
+<script>
+// 平滑跳转且动画淡入
+function scrollJump(id){
+  const el = document.getElementById(id);
+  if(el){
+    fadeScreen(()=>{ el.scrollIntoView({behavior:"smooth"}); });
+  }
+}
+// 多次可触发淡入遮罩
+let fadeLayer=null;
+function fadeScreen(cb){
+  if(!fadeLayer){
+    fadeLayer=document.createElement('div');
+    fadeLayer.style.cssText="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2222;background:radial-gradient(circle at 40% 70%,#cdcfee99 35%,#e5edf8aa 90%,#f5f7fa00 100%);backdrop-filter:blur(7px);pointer-events:auto;opacity:0;transition:opacity .43s;";
+    document.body.appendChild(fadeLayer);
+  }
+  fadeLayer.style.opacity="1";
+  setTimeout(()=>{cb&&cb();fadeLayer.style.opacity="0";},310);
+}
+
+// 导航当前高亮
+const navLinks = document.querySelectorAll('nav a');
+const sectionIdArr = ["about","works","coffee","web","game"];
+function highLightNav(){
+  let scrollY = window.scrollY;
+  let idx = 0;
+  for(let i=0;i<sectionIdArr.length;i++){
+    let sec = document.getElementById(sectionIdArr[i]);
+    if(sec && sec.offsetTop-80<=scrollY) idx=i;
+  }
+  navLinks.forEach((l,i)=>l.classList.toggle("active",i===idx));
+}
+window.addEventListener("scroll",highLightNav); setTimeout(highLightNav,120);
+
+// 滚动入场动画（多次可触发）
+function inviewAnim(){
+  let wh = window.innerHeight;
+  document.querySelectorAll('.fadein').forEach(el=>{
+    let rect = el.getBoundingClientRect();
+    if(rect.top<wh-50){el.classList.add("inview");}
+    else{el.classList.remove("inview");}
+  });
+}
+window.addEventListener("scroll",inviewAnim);window.addEventListener("resize",inviewAnim);setTimeout(inviewAnim,230);
+
+// 返回顶部按钮逻辑
+const backTop = document.getElementById("backTop");
+window.addEventListener("scroll",()=>{
+  backTop.classList.toggle("show",window.scrollY > 320)
+});
+backTop.onclick = ()=>window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll('.ov-card').forEach(card=>{
+  card.addEventListener('keydown',e=>{if(e.key==="Enter"){card.click();}});
+});
+</script>
+</body>
+</html>
